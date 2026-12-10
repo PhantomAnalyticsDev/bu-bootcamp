@@ -38,4 +38,13 @@ public class ContactTest {
         assertEquals("Alan Turing", other.getName());
         assertEquals("+1 617 555 0103", other.getPhone());
     }
+    @Test
+    void twoContacts_withSameName_areIndependentObjects() {
+        Contact first = new Contact("Ada Lovelace", "+1 617 555 0101");
+        Contact second = new Contact("Ada Lovelace", "+1 617 555 0199");
+
+        assertNotSame(first, second);
+        assertEquals("+1 617 555 0101", first.getPhone());
+        assertEquals("+1 617 555 0199", second.getPhone());
+    }
 }
